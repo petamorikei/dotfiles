@@ -2,12 +2,16 @@
     (vvsay) on the others. -#}
 {%- set main = mise_env is defined and "main" in mise_env -%}
 {%- set voice = mise_env is defined and "desktop" in mise_env -%}
+{#- Claude Code runs its commands in bash; the login shell stays zsh. macOS
+    uses Homebrew's bash (Brewfile): Claude Code refuses some commands under
+    the system's bash 3.2. -#}
 {
   "cleanupPeriodDays": 99999,
   "env": {
     "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1"
+    "CLAUDE_CODE_NO_FLICKER": "1",
+    "CLAUDE_CODE_SHELL": "{% if os() == "macos" %}/opt/homebrew/bin/bash{% else %}/bin/bash{% endif %}"
   },
   "advisorModel": "fable",
   "attribution": false,

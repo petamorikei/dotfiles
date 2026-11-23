@@ -10,6 +10,8 @@ tap "alexstrnik/browserino", trusted: { casks: ["browserino"] }
 tap "openai/tools", trusted: { formulae: ["tart", "softnet"] }
 
 # Formulae
+# Claude Code's shell (CLAUDE_CODE_SHELL in templates/claude-settings.json.tera).
+brew "bash"
 brew "bat"
 brew "bitwarden-cli"
 brew "btop"
