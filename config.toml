@@ -13,6 +13,7 @@ bun = "latest"
 fnox = "latest"
 node = "latest"
 pnpm = "latest"
+viteplus = "latest"
 # mise installs cargo-binstall before the cargo: tools.
 cargo-binstall = "latest"
 "cargo:cargo-cache" = "latest"
