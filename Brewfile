@@ -45,6 +45,7 @@ brew "onefetch"
 brew "openai/tools/tart"
 brew "pandoc"
 brew "peco"
+brew "pkgconf"
 # Its skill is copied into ~/.claude/skills by the post-tools hook in config.toml.
 brew "playwright-cli"
 brew "poppler"
@@ -108,6 +109,7 @@ cask "iterm2"
 cask "karabiner-elements"
 cask "keyboardcleantool"
 cask "keycastr"
+cask "ladybird"
 cask "linear"
 cask "microsoft-edge"
 cask "mongodb-compass"
@@ -162,8 +164,12 @@ end
 if ENV["HOMEBREW_BREWFILE_WORK"] == "1"
   tap "petamorikei/tap", trusted: { casks: ["withsecure-elements-agent"] }
   cask "petamorikei/tap/withsecure-elements-agent"
+  cask "anydesk"
+  cask "github-copilot-app"
   cask "microsoft-office"
   cask "microsoft-teams"
+  cask "onedrive"
+  cask "rustdesk"
 end
 
 # Entries for machines without the `work` env. The hook sets
