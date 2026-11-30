@@ -17,8 +17,8 @@
     "bindings": {
       "alt-up": ["editor::MoveUpByLines", { "lines": 5 }],
       "alt-down": ["editor::MoveDownByLines", { "lines": 5 }],
-      "ctrl-cmd-left": "pane::SplitAndMoveLeft",
-      "ctrl-cmd-right": "pane::SplitAndMoveRight"
+      "ctrl-cmd-left": ["workspace::MoveItemToPaneInDirection", { "direction": "left" }],
+      "ctrl-cmd-right": ["workspace::MoveItemToPaneInDirection", { "direction": "right" }]
     }
   },
   {
