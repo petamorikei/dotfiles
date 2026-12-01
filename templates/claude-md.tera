@@ -10,6 +10,12 @@
   - `find` → `fd`
   - `grep` → `rg`
 
+- When deleting files or directories (`rm`, `rmdir`), write every target as a literal path, preferably absolute, so Claude Code's built-in removal check can resolve it without asking the user.
+  - Never put shell variables (`$DIR`), command substitutions (`$(...)`), or globs combined with `~`, `..`, or `/` in a removal target. Resolve them first, then write the resulting paths.
+  - Run removals directly, not through `bash -c`/`sh -c` scripts, `xargs`, or other indirection.
+  - Never remove a system, home, or workspace root directory.
+  - If a target cannot be written as a literal path, or the removal is refused, do not retry or work around it. Finish the rest of the task, then tell the user what you wanted to delete and why, and leave the removal to them.
+
 {# Codex is installed on work machines but cannot be used there. -#}
 {% if mise_env is not defined or "work" not in mise_env -%}
 - After creating a plan in Plan Mode, you must have the plan reviewed via `codex exec` before calling ExitPlanMode.
