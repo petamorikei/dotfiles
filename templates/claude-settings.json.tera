@@ -8,11 +8,11 @@
 {
   "cleanupPeriodDays": 99999,
   "env": {
-    "CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "CLAUDE_CODE_NO_FLICKER": "1",
     "CLAUDE_CODE_SHELL": "{% if os() == "macos" %}/opt/homebrew/bin/bash{% else %}/bin/bash{% endif %}"
   },
+  "autoMemoryEnabled": false,
+  "tui": "fullscreen",
   "advisorModel": "fable",
   "attribution": false,
   "dialogExpiry": "never",
@@ -37,7 +37,6 @@
       "Bash(grep *)",
       "Bash(python3 *)"
     ],
-    "ask": [],
     "defaultMode": "auto"
   },
   "model": "opus",
@@ -228,9 +227,6 @@
     ]
 {%- endif %}
   },
-  "worktree": {
-    "baseRef": "fresh"
-  },
   "statusLine": {
     "type": "command",
     "command": "bunx -y ccstatusline@latest",
@@ -250,11 +246,7 @@
     }
   },
   "skipWorkflowUsageWarning": true,
-  "theme": "dark",
-  "editorMode": "normal",
-  "verbose": false,
   "switchModelsOnFlag": false,
-  "teammateMode": "in-process",
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
