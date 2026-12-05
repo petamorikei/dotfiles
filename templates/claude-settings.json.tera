@@ -232,10 +232,29 @@
     "command": "bunx -y ccstatusline@latest",
     "padding": 0
   },
+{#- The petamorikei marketplace (petamorikei/claude-plugins: plugins and
+    mods). On the main machine it is the working copy itself, so plugins are
+    read from that folder (edit, then /reload-plugins). `claude plugin
+    marketplace add` and `claude plugin install` write these two keys here,
+    which the next apply would overwrite, so they live in this template.
+    Other machines get it once the repository is on GitHub. -#}
+{%- if main %}
+  "extraKnownMarketplaces": {
+    "petamorikei": {
+      "source": {
+        "source": "directory",
+        "path": "{{ env.HOME }}/Workspace/claude-plugins"
+      }
+    }
+  },
+{%- endif %}
   "enabledPlugins": {
     "clangd-lsp@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
+{%- if main %}
+    "tool-hints@petamorikei": true,
+{%- endif %}
     "typescript-lsp@claude-plugins-official": true
   },
   "language": "Japanese",
