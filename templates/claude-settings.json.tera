@@ -19,7 +19,7 @@
   "permissions": {
     "allow": [
 {%- if main %}
-      "Skill(vp-reporter)",
+      "Skill(vp-reporter:vp-reporter)",
       "Bash(vpsay *)",
 {%- elif voice %}
       "Skill(vv-reporter)",
@@ -146,17 +146,21 @@
             "async": true
           }
         ]
-      },
+      }{% if not main %},{% endif %}
 {%- endif %}
+{#- On the main machine the vp-reporter plugin's hook reads out a summary of
+    the answer when the turn ends, so it needs no fixed line here. -#}
+{%- if not main %}
       {
         "hooks": [
           {
             "type": "command",
-            "command": "INPUT=$(cat); echo \"$INPUT\" | jq -e '.stop_hook_active | not' > /dev/null && {% if main %}vpsay \"作業が完了したわよ！\"{% else %}vvsay --bg --queue \"作業が完了しました\"{% endif %}",
+            "command": "INPUT=$(cat); echo \"$INPUT\" | jq -e '.stop_hook_active | not' > /dev/null && vvsay --bg --queue \"作業が完了しました\"",
             "async": true
           }
         ]
       }
+{%- endif %}
     ]
 {%- endif %}
 {%- if os() == "macos" %},
@@ -254,6 +258,7 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
 {%- if main %}
     "tool-hints@petamorikei": true,
+    "vp-reporter@petamorikei": true,
 {%- endif %}
     "typescript-lsp@claude-plugins-official": true
   },
