@@ -3,7 +3,8 @@
 - Always use the vp-reporter:vp-reporter skill to report progress with voice reading.
   - Skip the final completion report: the vp-reporter plugin's hook reads out a summary of your answer when the turn ends.
 {% else -%}
-- Always use vv-reporter skills to report progress with voice reading.
+- Always use the vv-reporter:vv-reporter skill to report progress with voice reading.
+  - Skip the final completion report: the vv-reporter plugin's hook reads out a summary of your answer when the turn ends.
 {% endif %}
 {% endif -%}
 - When using the Playwright CLI (playwright-cli skill), always specify a session name with `-s=<session_name>`.

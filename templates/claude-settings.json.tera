@@ -22,7 +22,7 @@
       "Skill(vp-reporter:vp-reporter)",
       "Bash(vpsay *)",
 {%- elif voice %}
-      "Skill(vv-reporter)",
+      "Skill(vv-reporter:vv-reporter)",
       "Bash(vvsay --bg --queue *)",
 {%- endif %}
       "Bash(codex *)",
@@ -146,21 +146,10 @@
             "async": true
           }
         ]
-      }{% if not main %},{% endif %}
-{%- endif %}
-{#- On the main machine the vp-reporter plugin's hook reads out a summary of
-    the answer when the turn ends, so it needs no fixed line here. -#}
-{%- if not main %}
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "INPUT=$(cat); echo \"$INPUT\" | jq -e '.stop_hook_active | not' > /dev/null && vvsay --bg --queue \"作業が完了しました\"",
-            "async": true
-          }
-        ]
       }
 {%- endif %}
+{#- The vp-reporter / vv-reporter plugin's hook reads out a summary of the
+    answer when the turn ends, so no fixed line is spoken here. -#}
     ]
 {%- endif %}
 {%- if os() == "macos" %},
@@ -241,14 +230,23 @@
     read from that folder (edit, then /reload-plugins). `claude plugin
     marketplace add` and `claude plugin install` write these two keys here,
     which the next apply would overwrite, so they live in this template.
-    Other machines get it once the repository is on GitHub. -#}
-{%- if main %}
+    Other desktops read it from GitHub, with auto-update on (it is off by
+    default for marketplaces other than Anthropic's). Claude Code installs a
+    declared marketplace and its enabled plugins in the background after a
+    session starts. -#}
+{%- if voice %}
   "extraKnownMarketplaces": {
     "petamorikei": {
       "source": {
+{%- if main %}
         "source": "directory",
         "path": "{{ env.HOME }}/Workspace/claude-plugins"
-      }
+{%- else %}
+        "source": "github",
+        "repo": "petamorikei/claude-plugins"
+{%- endif %}
+      }{% if not main %},
+      "autoUpdate": true{% endif %}
     }
   },
 {%- endif %}
@@ -259,6 +257,8 @@
 {%- if main %}
     "tool-hints@petamorikei": true,
     "vp-reporter@petamorikei": true,
+{%- elif voice %}
+    "vv-reporter@petamorikei": true,
 {%- endif %}
     "typescript-lsp@claude-plugins-official": true
   },
