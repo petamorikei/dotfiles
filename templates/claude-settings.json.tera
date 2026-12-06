@@ -254,6 +254,9 @@
     "clangd-lsp@claude-plugins-official": true,
     "frontend-design@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
+{%- if voice %}
+    "linear-band@petamorikei": true,
+{%- endif %}
 {%- if main %}
     "tool-hints@petamorikei": true,
     "vp-reporter@petamorikei": true,
