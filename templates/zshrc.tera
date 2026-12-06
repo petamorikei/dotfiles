@@ -190,6 +190,15 @@ function iterm() { open -a iTerm.app "$1"; }
 function op() { if [ -z "$1" ]; then xdg-open .; else xdg-open "$@"; fi }
 {%- endif %}
 
+# Start Claude Code in a new empty folder, like the Claude desktop app's
+# sessions without a project folder. Transcripts go to ~/.claude/projects as
+# usual; to resume one, cd into its folder and run `claude --resume`.
+function claude-scratch() {
+  local base="${CLAUDE_SCRATCH_DIR:-$HOME/.claude-scratch}"
+  local dir="$base/scratch-$(date +%Y-%m-%d)-$(openssl rand -hex 3)"
+  mkdir -p "$dir" && (cd "$dir" && claude "$@")
+}
+
 ############################
 # Development Tools
 ############################
