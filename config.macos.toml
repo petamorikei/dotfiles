@@ -46,6 +46,17 @@ if [ -z "$(ls -A /Library/WithSecure/fsmac/substatus 2>/dev/null)" ]; then
 fi
 {%- endif %}
 '''
+# Karabiner-Elements creates ~/.config/karabiner as a real directory once its
+# services are enabled, which can happen from its settings window while brew
+# bundle is still running, before the dotfiles step links the directory. mise
+# refuses to replace it, so remove it: it holds only Karabiner's defaults, and
+# the configuration lives in this repository. -L first, since -d is also true
+# for the link itself.
+pre-dotfiles = '''
+if [ -d "$HOME/.config/karabiner" ] && [ ! -L "$HOME/.config/karabiner" ]; then
+  rm -rf "$HOME/.config/karabiner"
+fi
+'''
 # pmset keeps settings per power source. On AC power neither the system nor
 # the display sleeps; on battery they wait an hour, without Low Power Mode.
 # pmset needs sudo, so it runs only when a listed value differs, and only for
