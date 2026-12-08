@@ -234,8 +234,10 @@ export PATH="$CARGO_HOME/bin:$PATH"
 # atuin
 . "$HOME/.atuin/bin/env"
 
-# Disable up arrow binding for atuin
-eval "$(atuin init zsh --disable-up-arrow --disable-ai)"
+# Key bindings are set in ~/.atuin/config.toml (bind_up_arrow). `atuin setup`,
+# which atuin's installer runs, moves init flags there and takes them off this
+# line.
+eval "$(atuin init zsh)"
 export PATH="$HOME/.local/bin:$PATH"
 
 export LC_MESSAGES=C

@@ -14,7 +14,11 @@
   "autoMemoryEnabled": false,
   "tui": "fullscreen",
   "advisorModel": "fable",
-  "attribution": false,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "dialogExpiry": "never",
   "permissions": {
     "allow": [
@@ -58,12 +62,20 @@
         "hooks": [
           {
             "type": "command",
-            "command": "{{ env.HOME }}/.atuin/bin/atuin hook claude-code"
-          },
-          {
-            "type": "command",
             "command": "{{ env.HOME }}/.claude/hooks/gh-account-guard.sh",
             "timeout": 10
+          }
+        ]
+      },
+{#- atuin's hook entries are laid out as `atuin setup` writes them: a group
+    of its own per event, SessionStart included. Setup moves an atuin hook
+    found in any other group into such a group of its own. #}
+      {
+        "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ env.HOME }}/.atuin/bin/atuin hook claude-code"
           }
         ]
       }
@@ -93,6 +105,28 @@
     "PostToolUseFailure": [
       {
         "matcher": "^Bash$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "{{ env.HOME }}/.atuin/bin/atuin hook claude-code"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+{%- if os() == "macos" %}
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.config/iterm2/cc-status\"",
+            "async": true
+          }
+        ]
+      },
+{%- endif %}
+      {
+        "matcher": ".*",
         "hooks": [
           {
             "type": "command",
@@ -149,7 +183,7 @@
       }
 {%- endif %}
 {#- The vp-reporter / vv-reporter plugin's hook reads out a summary of the
-    answer when the turn ends, so no fixed line is spoken here. -#}
+    answer when the turn ends, so no fixed line is spoken here. #}
     ]
 {%- endif %}
 {%- if os() == "macos" %},
@@ -170,17 +204,6 @@
           {
             "type": "command",
             "command": "\"$HOME/.config/iterm2/cc-status\""
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.config/iterm2/cc-status\"",
-            "async": true
           }
         ]
       }
@@ -277,5 +300,6 @@
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true
+  "skipAutoPermissionPrompt": true,
+  "theme": "auto"
 }
