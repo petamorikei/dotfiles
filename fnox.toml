@@ -17,8 +17,5 @@ SSH_CONFIG = { provider = "bitwarden", value = "ssh-config/notes" }
 # warns:
 # - GH_WORK_DIR, GH_WORK_USER: without them the work directory gets no
 #   gh account file and gh there uses whichever account is active.
-# - WITHSECURE_SUBSCRIPTION_KEY: without it the post-packages hook installs
-#   WithSecure but leaves it inactive.
 GH_WORK_DIR = { provider = "bitwarden", value = "dotfiles-work/GH_WORK_DIR", if_missing = "warn" }
 GH_WORK_USER = { provider = "bitwarden", value = "dotfiles-work/GH_WORK_USER", if_missing = "warn" }
-WITHSECURE_SUBSCRIPTION_KEY = { provider = "bitwarden", value = "dotfiles-work/WITHSECURE_SUBSCRIPTION_KEY", if_missing = "warn" }

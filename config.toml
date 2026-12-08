@@ -59,10 +59,8 @@ login_shell = "/bin/zsh"
 
 # Values come from the environment; `dotapply` (templates/zshrc.tera) fills
 # them from Bitwarden through fnox.toml. Only templates in config.secrets.toml
-# and config.work.toml use them, except these, whose variables hooks read
-# directly:
-# withsecure_subscription_key (post-packages in config.macos.toml) and
-# gh_work_dir and gh_work_user (pre-dotfiles in config.work.toml).
+# and config.work.toml use them, except gh_work_dir and gh_work_user, whose
+# variables the pre-dotfiles hook in config.work.toml reads directly.
 [bootstrap.secrets]
 discord_webhook_url = "DISCORD_WEBHOOK_URL"
 gh_work_dir = "GH_WORK_DIR"
@@ -72,7 +70,6 @@ git_name = "GIT_NAME"
 git_work_config = "GIT_WORK_CONFIG"
 git_work_user = "GIT_WORK_USER"
 ssh_config = "SSH_CONFIG"
-withsecure_subscription_key = "WITHSECURE_SUBSCRIPTION_KEY"
 
 # ~/Workspace/.mise/conf.d/gh-account.toml sets GH_TOKEN with exec(), which
 # mise runs only for trusted files.

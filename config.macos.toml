@@ -32,19 +32,6 @@ HOMEBREW_BREWFILE_MAIN={% if mise_env is defined and "main" in mise_env %}1{% el
 HOMEBREW_BREWFILE_WORK={% if mise_env is defined and "work" in mise_env %}1{% else %}0{% endif %} \
 HOMEBREW_BREWFILE_PERSONAL={% if mise_env is defined and "secrets" in mise_env and "work" not in mise_env %}1{% else %}0{% endif %} \
 brew bundle --no-upgrade --file "{{ xdg_config_home }}/mise/Brewfile"
-{% if mise_env is defined and "work" in mise_env -%}
-# WithSecure installs without a key. Activate it once: the agent keeps its
-# subscription state in fsmac/substatus, which is empty until activation.
-# Without the key, leave it installed but inactive; the next apply with the
-# key activates it.
-if [ -z "$(ls -A /Library/WithSecure/fsmac/substatus 2>/dev/null)" ]; then
-  if [ -n "${WITHSECURE_SUBSCRIPTION_KEY:-}" ]; then
-    sudo /Library/WithSecure/bin/activator --subscription-key "$WITHSECURE_SUBSCRIPTION_KEY"
-  else
-    echo "WithSecure is not activated: add WITHSECURE_SUBSCRIPTION_KEY to Bitwarden and run dotapply" >&2
-  fi
-fi
-{%- endif %}
 '''
 # Karabiner-Elements creates ~/.config/karabiner as a real directory once its
 # services are enabled, which can happen from its settings window while brew
