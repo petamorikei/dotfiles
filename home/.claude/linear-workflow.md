@@ -11,8 +11,8 @@ it do not use it.
   tasks) unless the user explicitly asks.
 - Project: the `DEV` project named after the repository. Take the repository
   name from `git remote get-url origin` (the last path segment without
-  `.git`), not from `gh`. If no such project exists, ask the user whether to
-  create it or to go on without a project.
+  `.git`), not from `gh`. If no such project exists, create it in `DEV` with
+  that name.
 
 ## Starting work
 
@@ -47,8 +47,7 @@ it do not use it.
     skeleton that follows the agreed approach).
 - When the implementation is done, rewrite the PR body to match the final
   changes, then mark the PR ready with `gh pr ready`.
-- If the work is abandoned, close the PR and ask the user what to do with the
-  issue's status.
+- If the work is abandoned, close the PR and set the issue to Canceled.
 - Target the default branch.
 - The user reviews the PR. Merge only after the user explicitly approves, with
   `gh pr merge --merge --delete-branch`. Never merge without approval.
@@ -66,11 +65,12 @@ it do not use it.
 
 ## Linear operations
 
-- Leave statuses to the automations above; do not change them through MCP.
-- Ask the user before creating, changing the status of, or deleting an issue
-  through MCP.
-- Show the user any comment (work summary, reasoning) before posting it to an
-  issue.
+- Let the PR automations above move issue statuses. When an automation does
+  not fire, set the status it would have set through MCP.
+- When the user asks for work that has no issue, first create one in `DEV`
+  under the repository's project, then follow this workflow from it.
+- Delete an issue when the user asks for it.
+- Post comments (work summary, reasoning) on the issue directly.
 
 ## gh
 
