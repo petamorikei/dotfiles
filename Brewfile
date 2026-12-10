@@ -93,6 +93,7 @@ cask "dayflow"
 cask "deskpad"
 cask "discord"
 cask "discord@canary"
+cask "drawio"
 cask "dropbox"
 cask "firefox"
 # The font of Ghostty and Zed, with the icons powerlevel10k, lsd, and yazi draw.
