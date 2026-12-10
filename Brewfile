@@ -160,13 +160,7 @@ if ENV["HOMEBREW_BREWFILE_MAIN"] == "1"
 end
 
 # The hook sets HOMEBREW_BREWFILE_WORK=1 only when the `work` env is selected.
-# WithSecure installs without a subscription key: enter it once in the
-# agent's Preferences > Subscription. Its command-line activator was rejected
-# by wsadmind with an authorization error, with or without sudo, and the
-# activation state has no documented place to check, so it is not automated.
 if ENV["HOMEBREW_BREWFILE_WORK"] == "1"
-  tap "petamorikei/tap", trusted: { casks: ["withsecure-elements-agent"] }
-  cask "petamorikei/tap/withsecure-elements-agent"
   cask "anydesk"
   cask "github-copilot-app"
   cask "microsoft-office"
