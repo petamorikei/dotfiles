@@ -1,0 +1,28 @@
+# Codex command rules. Not default.rules: Codex appends the commands approved
+# with "don't ask again" to that file, and the next apply would overwrite them.
+#
+# These are guidance more than enforcement: absolute paths (/usr/bin/find) and
+# scripts Codex cannot split into plain commands do not match.
+
+# "allow" also runs the command outside the sandbox, which vpsay (VOICEPEAK)
+# and vvsay (VOICEVOX) need.
+prefix_rule(
+    pattern = [["vpsay", "vvsay"], "--bg", "--queue"],
+    decision = "allow",
+    justification = "Voice progress reports need to run outside the sandbox.",
+)
+prefix_rule(
+    pattern = ["find"],
+    decision = "forbidden",
+    justification = "Use `fd` instead of `find`.",
+)
+prefix_rule(
+    pattern = ["grep"],
+    decision = "forbidden",
+    justification = "Use `rg` instead of `grep`.",
+)
+prefix_rule(
+    pattern = [["npm", "npx"]],
+    decision = "forbidden",
+    justification = "Use the repository's package manager (bun or pnpm) instead of `npm` or `npx`.",
+)

@@ -52,6 +52,11 @@ cargo-binstall = "latest"
 # Linear workflow rules; a repository opts in by importing it from its
 # CLAUDE.md (`@~/.claude/linear-workflow.md`).
 "~/.claude/linear-workflow.md" = { source = "home/.claude/linear-workflow.md", mode = "symlink" }
+# The Codex counterpart of claude-md.tera.
+"~/.codex/AGENTS.md" = { source = "templates/codex-agents-md.tera", mode = "template" }
+# Codex command rules: the counterpart of permissions in claude-settings.json.tera.
+# Codex silently skips symlinked rules files.
+"~/.codex/rules/personal.rules" = { source = "home/.codex/rules/personal.rules", mode = "copy" }
 
 [bootstrap.user]
 # /bin/zsh is the default on macOS and exists on Ubuntu and Manjaro too.

@@ -1,0 +1,33 @@
+- Always respond in Japanese. Keep technical terms and code identifiers in their original form.
+
+{% if mise_env is defined and "desktop" in mise_env -%}
+{% if "main" in mise_env -%}
+- Always use the vp-reporter:vp-reporter skill to report progress with voice reading, including the final result.
+{% else -%}
+- Always use the vv-reporter:vv-reporter skill to report progress with voice reading, including the final result.
+{% endif %}
+{% endif -%}
+- When an instruction file (AGENTS.md or CLAUDE.md) contains a line that is only `@<path>`, read that file before starting work and follow it as part of the instructions.
+  - Codex does not expand these imports by itself. Resolve relative paths from the file that contains the line.
+
+- When using the Playwright CLI (playwright-cli skill), always specify a session name with `-s=<session_name>`.
+  - This prevents independent sessions from interfering with each other's Playwright sessions.
+  - Example: `playwright-cli -s=task123 open example.com`
+
+- Use Rust-based alternatives for the following tools:
+  - `find` → `fd`
+  - `grep` → `rg`
+
+- Never add attribution lines (such as `Co-authored-by` or "Generated with") to commit messages or PR descriptions.
+
+- In Japanese text, never insert a space between Japanese characters (kana, kanji, full-width punctuation) and half-width alphanumerics (JTF Style Guide §2.3.1.1).
+  - Applies to everything you write: chat responses, documents, code comments, commit messages, PR descriptions, and prompts for subagents.
+  - ○ `JTF標準` `Claude Codeを使う` `10MBのファイル` `` `rg`コマンド `` `[設定]を開く`
+  - ✕ `JTF 標準` `Claude Code を使う` `10 MB のファイル` `` `rg` コマンド `` `[ 設定 ] を開く`
+  - Keep spaces inside Western phrases (`Visual Studio Code`) and Markdown syntax spaces (`## 見出し`, `- 項目`, `1. 項目`).
+  - Never "fix" this by converting to full-width alphanumerics (`ＪＴＦ`).
+  - Leave code, code span contents, file paths, and English-only text untouched.
+  - Apply this only to text you newly write. Never change spacing in existing text, even in lines you edit.
+  - Markdown pitfalls when spaces are removed:
+    - Wrap a bare URL followed by Japanese in `<...>` or `[text](url)`; otherwise the autolink swallows the following characters.
+    - Bold that ends with punctuation does not render before Japanese (`**「重要」**です`). Write `「**重要**」です` instead.
