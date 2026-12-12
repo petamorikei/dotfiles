@@ -102,6 +102,11 @@ run = [
   rm -rf "$HOME/.claude/skills/playwright-cli"
   mise exec -- playwright-cli install --skills --global
   ''',
+  # The same skill for Codex, which reads ~/.agents/skills.
+  '''
+  rm -rf "$HOME/.agents/skills/playwright-cli"
+  mise exec -- playwright-cli install --skills=agents --global
+  ''',
   # Linear's MCP server, which ~/.claude/linear-workflow.md works through.
   # Claude Code keeps it in ~/.claude.json, its own state file, so it is
   # registered here rather than as a dotfile. This only registers it: sign in
@@ -112,5 +117,19 @@ run = [
   if command -v claude >/dev/null && ! claude mcp get linear-server >/dev/null 2>&1; then
     claude mcp add --transport http --scope user linear-server https://mcp.linear.app/mcp
   fi
+  ''',
+  # Codex settings that cannot be dotfiles (see the script), with the same
+  # reporter plugin and marketplace as templates/claude-settings.json.tera.
+  # Work machines have Codex installed but cannot use it.
+  '''
+  {% if mise_env is defined and "work" in mise_env -%}
+  :
+  {%- elif mise_env is defined and "main" in mise_env -%}
+  mise exec -- bash "{{ xdg_config_home }}/mise/scripts/codex-setup.sh" vp-reporter "$HOME/Workspace/claude-plugins"
+  {%- elif mise_env is defined and "desktop" in mise_env -%}
+  mise exec -- bash "{{ xdg_config_home }}/mise/scripts/codex-setup.sh" vv-reporter petamorikei/claude-plugins
+  {%- else -%}
+  mise exec -- bash "{{ xdg_config_home }}/mise/scripts/codex-setup.sh"
+  {%- endif %}
   ''',
 ]

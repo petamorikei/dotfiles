@@ -42,13 +42,14 @@ apply: edit the source here, then apply.
 | `config.macos.toml`, `config.linux.toml` | By platform (`auto_env` in `miserc.toml`) |
 | `config.<env>.toml` | When the env is in `miserc.local.toml` (written by kickstart, not committed) |
 | `Brewfile` | macOS, by the `post-packages` hook (real Homebrew, `brew bundle --no-upgrade`). Casks Homebrew does not ship come from [petamorikei/homebrew-tap](https://github.com/petamorikei/homebrew-tap) |
+| `scripts/codex-setup.sh` | By the `post-tools` hook: adds missing settings to Codex's `config.toml` and `hooks.json`, which Codex also writes to |
 | `fnox.toml` | `dotapply`: Bitwarden item references for `[bootstrap.secrets]` |
 
 Envs name facts about the machine:
 
 | Env | Meaning |
 |---|---|
-| `desktop` | Has a GUI (always on macOS); Claude Code reports by voice |
+| `desktop` | Has a GUI (always on macOS); Claude Code and Codex report by voice |
 | `main` | The main machine: voice reports use VOICEPEAK instead of VOICEVOX |
 | `physical` | Not a virtual machine (Mac App Store apps) |
 | `host` | Not a container (services, Docker, Samba) |
@@ -70,7 +71,17 @@ writes to the project's own config instead of adding the tool to them.
 Interactive shells get
 it from mise's prompt hook; Claude Code's shell does not run that hook, so
 `~/.claude/hooks/gh-account-guard.sh` stops its gh commands that would use
-another account and has them rerun as `mise exec -- gh ...`.
+another account and has them rerun as `mise exec -- gh ...`. Codex uses the
+same hook.
+
+## Codex
+
+`~/.codex/AGENTS.md` and the command rules are dotfiles; the rest is added by
+`scripts/codex-setup.sh`. Two steps are left to do once per machine:
+
+1. Run `codex mcp login linear-server`.
+2. Open `/hooks` in Codex and trust `gh-account-guard.sh`. Codex skips the hook
+   until then.
 
 ## Never commit in plain text
 
