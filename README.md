@@ -54,7 +54,7 @@ Envs name facts about the machine:
 | `physical` | Not a virtual machine (Mac App Store apps) |
 | `host` | Not a container (services, Docker, Samba) |
 | `secrets` | Bitwarden is available (secret templates) |
-| `work` | Work git config, work apps on macOS, gh account for the work directory (requires `secrets`) |
+| `work` | Work git config, work apps on macOS, gh account for the work directory, atuin without agent threads (requires `secrets`) |
 | `ubuntu` | Ubuntu (tools its apt ships too old) |
 
 Packages keep their existing source: Homebrew on macOS, apt/pacman/AUR on

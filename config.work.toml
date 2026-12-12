@@ -30,3 +30,26 @@ GH_TOKEN = "${lb}${lb} exec(command='gh auth token --user $GH_WORK_USER 2>/dev/n
 EOF
 mise trust -q "$file"
 ''']
+
+# Shell history from the other machines, every 15 minutes. Automatic sync only
+# uploads on work machines (`[sync] mode` in templates/atuin-config.toml.tera),
+# which keeps the personal machines' agent threads out. Keep `--tag history`:
+# without it, `atuin store pull` downloads the threads too, whatever the mode.
+# Until kickstart has installed atuin and logged in, the runs just fail.
+[bootstrap.macos.launchd.agents.atuin-pull-history]
+program = "~/.atuin/bin/atuin"
+args = ["store", "pull", "--tag", "history"]
+start_interval = 900
+process_type = "Background"
+
+[bootstrap.linux.systemd.units.atuin-pull-history]
+description = "Pull shell history from atuin's server"
+type = "oneshot"
+exec_start = "~/.atuin/bin/atuin store pull --tag history"
+start = false
+wanted_by = []
+
+[bootstrap.linux.systemd.units.atuin-pull-history-timer]
+description = "Pull shell history from atuin's server every 15 minutes"
+on_calendar = "*:0/15"
+unit = "atuin-pull-history"

@@ -206,6 +206,11 @@ bind_up_arrow = false
 # This ensures that sync v2 is enabled for new installs only
 # In a later release it will become the default across the board
 records = true
+# The personal machines' agent threads must not reach work machines, and
+# automatic sync cannot leave them out, so there it only uploads, and
+# config.work.toml pulls the shell history. Same condition as [threads] below.
+# Needs atuin 18.26: older versions ignore `mode` and download everything.
+mode = "{% if mise_env is defined and "secrets" in mise_env and "work" not in mise_env %}full{% else %}upload{% endif %}"
 
 [preview]
 ## which preview strategy to use to calculate the preview height (respects max_preview_height).
@@ -239,5 +244,6 @@ autostart = true
 # Copies coding-agent threads into the synced record store. Only where atuin
 # syncs (`secrets`), and never on work machines: their code and command output
 # must not leave for atuin's server. Stage 1 of a new work machine has no
-# `work` env yet, but no `secrets` either.
-capture = {% if mise_env is defined and "secrets" in mise_env and "work" not in mise_env %}true{% else %}false{% endif %}
+# `work` env yet, but no `secrets` either. Needs atuin 18.25.1, which renamed
+# `capture` to `enabled`.
+enabled = {% if mise_env is defined and "secrets" in mise_env and "work" not in mise_env %}true{% else %}false{% endif %}
