@@ -80,7 +80,8 @@ same hook.
 `scripts/codex-setup.sh`. Two steps are left to do once per machine:
 
 1. Run `codex mcp login linear-server`.
-2. Open `/hooks` in Codex and trust `gh-account-guard.sh`. Codex skips the hook
+2. Open `/hooks` in Codex and trust the hooks the script added (the gh account
+   guard and, on desktops, the voice notice before compaction). Codex skips them
    until then.
 
 ## Never commit in plain text

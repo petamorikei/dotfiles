@@ -42,6 +42,19 @@ if [ -n "$missing" ]; then
   printf '%s%s\n' "$missing" "$current" >"$config"
 fi
 
+# The status line, chosen with `/statusline`. Codex keeps other state in [tui].
+tui_table() { awk '/^\[/ { p = /^\[tui\][[:space:]]*$/; next } p' "$config"; }
+while IFS= read -r line; do
+  if ! tui_table | rg -q "^${line%% *}\s*="; then
+    rg -q '^\[tui\]\s*$' "$config" || printf '\n[tui]\n' >>"$config"
+    current=$(awk -v line="$line" '{ print } /^\[tui\][[:space:]]*$/ { print line }' "$config")
+    printf '%s\n' "$current" >"$config"
+  fi
+done <<'EOF'
+status_line_use_colors = true
+status_line = ["model-with-reasoning", "current-dir", "git-branch", "branch-changes", "five-hour-limit", "weekly-limit", "context-used", "task-progress", "codex-version"]
+EOF
+
 # Written here rather than with `codex mcp add`, which may start the sign-in.
 # Sign in once per machine: `codex mcp login linear-server`.
 if ! rg -qF '[mcp_servers.linear-server]' "$config"; then
@@ -54,6 +67,22 @@ if ! rg -qF 'gh-account-guard.sh' "$hooks"; then
   updated=$(jq '.hooks.PreToolUse += [{
     matcher: "^Bash$",
     hooks: [{ type: "command", command: "\"$HOME/.claude/hooks/gh-account-guard.sh\"", timeout: 10 }]
+  }]' "$hooks")
+  printf '%s\n' "$updated" >"$hooks"
+fi
+
+# Says so when Codex compacts the context by itself, as Claude Code's PreCompact
+# hook does. There is no counterpart of its Notification hook: PermissionRequest
+# also runs for the approvals auto_review settles, so it would speak each time.
+case $reporter in
+  vp-reporter) compacting='vpsay --bg --queue "コンテキストを圧縮するわよ！"' ;;
+  vv-reporter) compacting='vvsay --bg --queue "コンテキストを圧縮します"' ;;
+  *) compacting= ;;
+esac
+if [ -n "$compacting" ] && ! rg -qF 'コンテキストを圧縮' "$hooks"; then
+  updated=$(jq --arg command "$compacting" '.hooks.PreCompact += [{
+    matcher: "auto",
+    hooks: [{ type: "command", command: $command, async: true }]
   }]' "$hooks")
   printf '%s\n' "$updated" >"$hooks"
 fi
