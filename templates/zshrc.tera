@@ -206,16 +206,6 @@ function claude-scratch() {
 export DENO_INSTALL="$HOME/.deno"
 export PATH="$DENO_INSTALL/bin:$PATH"
 
-# mise
-{%- if os() == "macos" %}
-eval "$(${HOMEBREW_PREFIX}/bin/mise activate zsh)"
-{%- else %}
-eval "$(~/.local/bin/mise activate zsh)"
-{%- endif %}
-
-# Source sheldon. After mise: Ubuntu gets sheldon from mise.
-eval "$(sheldon source)"
-
 # pnpm
 {%- if os() == "macos" %}
 export PNPM_HOME="$HOME/Library/pnpm"
@@ -231,13 +221,27 @@ esac
 export CARGO_HOME="$HOME/.cargo"
 export PATH="$CARGO_HOME/bin:$PATH"
 
-# atuin
+# atuin. Its installer looks for this exact line anywhere in the file, so it
+# can sit here, apart from the init line further down.
 . "$HOME/.atuin/bin/env"
+
+export PATH="$HOME/.local/bin:$PATH"
+
+# mise. Keep every PATH change above this line: when PATH changes after
+# `mise activate`, mise runs its hook again at the first prompt (about 25 ms,
+# 70 ms under ~/Workspace, where the hook also runs `gh auth token`).
+{%- if os() == "macos" %}
+eval "$(${HOMEBREW_PREFIX}/bin/mise activate zsh)"
+{%- else %}
+eval "$(~/.local/bin/mise activate zsh)"
+{%- endif %}
+
+# Source sheldon. After mise: Ubuntu gets sheldon from mise.
+eval "$(sheldon source)"
 
 # Key bindings are set in ~/.atuin/config.toml (bind_up_arrow). `atuin setup`,
 # which atuin's installer runs, moves init flags there and takes them off this
 # line.
 eval "$(atuin init zsh)"
-export PATH="$HOME/.local/bin:$PATH"
 
 export LC_MESSAGES=C
