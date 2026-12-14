@@ -1,3 +1,10 @@
+# Must come before any [[language]] / [[grammar]] section.
+# gotmpl: the pinned repo (dannylongeuay/tree-sitter-go-template) was deleted,
+# so `hx --grammar fetch` prompts for GitHub credentials. Fixed on master
+# (helix#14746) but not in 25.07.1; remove once a newer release is installed.
+# https://github.com/helix-editor/helix/issues/15464
+use-grammars = { except = ["gotmpl"] }
+
 [[language]]
 name = "toml"
 formatter = { command = "taplo", args = ["fmt", "-"] }
