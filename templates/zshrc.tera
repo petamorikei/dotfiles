@@ -21,6 +21,11 @@ fi
 # Zsh Options
 ############################
 # Enable auto complete
+# Drop duplicate fpath entries first: a login shell started from another one
+# (a tmux pane) gets brew's and OrbStack's directories again on top of the
+# inherited FPATH, and compinit, which counts files with the duplicates,
+# would rebuild ~/.zcompdump each time it alternates with a new terminal tab.
+typeset -U fpath
 autoload -Uz compinit && compinit
 
 # Ignore case on auto complete
