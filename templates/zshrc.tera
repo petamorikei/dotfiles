@@ -22,9 +22,9 @@ fi
 ############################
 # Enable auto complete
 # Drop duplicate fpath entries first: a login shell started from another one
-# (a tmux pane) gets brew's and OrbStack's directories again on top of the
-# inherited FPATH, and compinit, which counts files with the duplicates,
-# would rebuild ~/.zcompdump each time it alternates with a new terminal tab.
+# (a tmux pane) adds directories that the inherited FPATH already has, and
+# compinit, which counts files with the duplicates, would rebuild its dump
+# file each time it alternates with a new terminal tab.
 typeset -U fpath
 autoload -Uz compinit && compinit
 
@@ -233,8 +233,8 @@ export PATH="$CARGO_HOME/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # mise. Keep every PATH change above this line: when PATH changes after
-# `mise activate`, mise runs its hook again at the first prompt (about 25 ms,
-# 70 ms under ~/Workspace, where the hook also runs `gh auth token`).
+# `mise activate`, mise runs its hook again at the first prompt, which slows
+# the start.
 {%- if os() == "macos" %}
 eval "$(${HOMEBREW_PREFIX}/bin/mise activate zsh)"
 {%- else %}
