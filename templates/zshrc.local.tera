@@ -3,3 +3,4 @@
 
 # Discord webhook URL for notifications
 DISCORD_WEBHOOK_URL="{{ secret(name="discord_webhook_url") }}"
+DISCORD_WEBHOOK_TOKEN="{{ secret(name="discord_webhook_token") }}"
