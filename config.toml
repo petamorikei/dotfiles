@@ -67,6 +67,7 @@ login_shell = "/bin/zsh"
 # and config.work.toml use them, except gh_work_dir and gh_work_user, whose
 # variables the pre-dotfiles hook in config.work.toml reads directly.
 [bootstrap.secrets]
+discord_webhook_token = "DISCORD_WEBHOOK_TOKEN"
 discord_webhook_url = "DISCORD_WEBHOOK_URL"
 gh_work_dir = "GH_WORK_DIR"
 gh_work_user = "GH_WORK_USER"

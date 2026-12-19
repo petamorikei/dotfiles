@@ -5,6 +5,7 @@
 type = "bitwarden"
 
 [secrets]
+DISCORD_WEBHOOK_TOKEN = { provider = "bitwarden", value = "dotfiles-secrets/DISCORD_WEBHOOK_TOKEN" }
 DISCORD_WEBHOOK_URL = { provider = "bitwarden", value = "dotfiles-secrets/DISCORD_WEBHOOK_URL" }
 GIT_EMAIL = { provider = "bitwarden", value = "dotfiles-secrets/GIT_EMAIL" }
 GIT_NAME = { provider = "bitwarden", value = "dotfiles-secrets/GIT_NAME" }

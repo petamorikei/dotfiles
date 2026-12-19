@@ -135,8 +135,9 @@ prev_command=""
 notify_threshold=10           # Show desktop notification after 10 seconds
 longer_notify_threshold=600   # Send Discord notification after 10 minutes
 function notify_long_task() {
+    local last_status=$?  # Must come first: any other command overwrites $?
     if [ $TTYIDLE -ge $longer_notify_threshold ]; then
-        setopt LOCAL_OPTIONS NO_MONITOR; discord-noti &;
+        setopt LOCAL_OPTIONS NO_MONITOR; discord-noti $last_status &;
     fi
     if command -v noti &>/dev/null && [ $TTYIDLE -ge $notify_threshold ]; then
         noti --title "Done job ($(format_time TTYIDLE))" --message "${prev_command}";
@@ -144,8 +145,11 @@ function notify_long_task() {
 }
 
 # Discord notifier
+# Usage: discord-noti <exit status>
 function discord-noti() {
-  curl --json "{\"host\":\"$HOST\",\"command\":$(jq -n --arg cmd "$prev_command" '$cmd'),\"duration\":$TTYIDLE, \"status\": $?}" "$DISCORD_WEBHOOK_URL"
+  jq -n --arg host "$HOST" --arg command "$prev_command" --argjson duration "$TTYIDLE" --argjson status "$1" \
+    '{host: $host, command: $command, duration: $duration, status: $status}' |
+    curl --json @- -H "Authorization: Bearer $DISCORD_WEBHOOK_TOKEN" "$DISCORD_WEBHOOK_URL"
 }
 
 # preexec hook
