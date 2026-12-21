@@ -10,6 +10,11 @@
 
 [dotfiles]
 "~/.config/vvsay/config.toml" = { source = "home-desktop/.config/vvsay/config.toml", mode = "symlink" }
+# Punktfunk Host's settings that pin the console's. Only this file of its
+# config directory: the rest is the host's identity, pairings, tokens and state,
+# and the console writes its own settings to other files there. The console
+# password is in config.secrets.toml.
+"~/.config/punktfunk/host.env" = { source = "files/punktfunk-host.env", mode = "copy", permissions = "0600" }
 
 [bootstrap.hooks.post-tools]
 run = [

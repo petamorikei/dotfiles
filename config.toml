@@ -75,6 +75,7 @@ git_email = "GIT_EMAIL"
 git_name = "GIT_NAME"
 git_work_config = "GIT_WORK_CONFIG"
 git_work_user = "GIT_WORK_USER"
+punktfunk_web_password_hash = "PUNKTFUNK_WEB_PASSWORD_HASH"
 ssh_config = "SSH_CONFIG"
 
 # ~/Workspace/.mise/conf.d/gh-account.toml sets GH_TOKEN with exec(), which
