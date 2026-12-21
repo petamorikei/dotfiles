@@ -13,7 +13,6 @@
   },
   "autoMemoryEnabled": false,
   "tui": "fullscreen",
-  "advisorModel": "fable",
   "attribution": {
     "commit": "",
     "pr": "",
