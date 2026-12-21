@@ -81,7 +81,6 @@ os = "linux"
 "apt:google-chrome-stable" = "latest"
 "apt:vlc" = "latest"
 "apt:wine" = "latest"
-"apt:xrdp" = "latest"
 
 # Manjaro
 "pacman:discord" = "latest"
