@@ -11,14 +11,11 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_SHELL": "{% if os() == "macos" %}/opt/homebrew/bin/bash{% else %}/bin/bash{% endif %}"
   },
-  "autoMemoryEnabled": false,
-  "tui": "fullscreen",
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
-  "dialogExpiry": "never",
   "permissions": {
     "allow": [
 {%- if main %}
@@ -255,7 +252,22 @@
     Other desktops read it from GitHub, with auto-update on (it is off by
     default for marketplaces other than Anthropic's). Claude Code installs a
     declared marketplace and its enabled plugins in the background after a
-    session starts. -#}
+    session starts. #}
+  "enabledPlugins": {
+    "clangd-lsp@claude-plugins-official": true,
+    "frontend-design@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+{%- if voice %}
+    "linear-band@petamorikei": true,
+{%- endif %}
+{%- if main %}
+    "tool-hints@petamorikei": true,
+    "vp-reporter@petamorikei": true,
+{%- elif voice %}
+    "vv-reporter@petamorikei": true,
+{%- endif %}
+    "typescript-lsp@claude-plugins-official": true
+  },
 {%- if voice %}
   "extraKnownMarketplaces": {
     "petamorikei": {
@@ -272,21 +284,6 @@
     }
   },
 {%- endif %}
-  "enabledPlugins": {
-    "clangd-lsp@claude-plugins-official": true,
-    "frontend-design@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-{%- if voice %}
-    "linear-band@petamorikei": true,
-{%- endif %}
-{%- if main %}
-    "tool-hints@petamorikei": true,
-    "vp-reporter@petamorikei": true,
-{%- elif voice %}
-    "vv-reporter@petamorikei": true,
-{%- endif %}
-    "typescript-lsp@claude-plugins-official": true
-  },
   "language": "Japanese",
   "effortLevel": "xhigh",
   "modelSettings": {
@@ -297,11 +294,14 @@
       "effortLevel": "high"
     }
   },
+  "dialogExpiry": "never",
+  "tui": "fullscreen",
+  "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
+  "theme": "auto",
   "switchModelsOnFlag": false,
   "remoteControlAtStartup": true,
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
-  "skipAutoPermissionPrompt": true,
-  "theme": "auto"
+  "skipAutoPermissionPrompt": true
 }
