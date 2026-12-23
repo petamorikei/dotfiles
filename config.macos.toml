@@ -225,6 +225,24 @@ hiddenBrowsers = '["file:///Applications/iTerm.app/","file:///Applications/Bette
 shortcuts = '{"com.google.Chrome.beta":"B","com.google.Chrome.dev":"D","com.google.Chrome.canary":"C","com.apple.Safari":"S","org.mozilla.firefox":"F","com.microsoft.edgemac":"E"}'
 directories = '[{"directoryPath":"/Applications"}]'
 
+# Crisp's values per display (brightness, inputs) are keyed by display IDs and
+# stay out. So does crisp.launchAtLogin: turn that on in the app, since the
+# preference alone may not register the login item.
+[bootstrap.macos.defaults."com.crisp.app"]
+"crisp.brightnessKeyTarget" = "underCursor"
+"crisp.combinedMatchByLuminance" = true
+"crisp.crossDisplayGaps" = false
+"crisp.ddcCacheTTL" = 5.0
+"crisp.disconnectBuiltinWhenDocked" = false
+"crisp.menuWidth" = 320.0
+"crisp.showCombinedBrightness" = false
+"crisp.showCombinedVolume" = false
+"crisp.showConnectionSwitches" = false
+"crisp.showKeepAwakeInMenuBar" = false
+"crisp.showVolumeSliders" = false
+"crisp.smoothBrightnessChanges" = true
+"crisp.volumeKeyTarget" = "audioOutput"
+
 # Themeable comes from kickstart, which installs it once Typora has created its
 # themes directory; it follows the system appearance by itself. HTML export
 # inlines images with typora-img-to-base64 (cargo tool above).
