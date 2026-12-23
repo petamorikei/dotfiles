@@ -1,7 +1,8 @@
 # Shared by every machine. Platform files (config.macos.toml,
 # config.linux.toml) load through auto_env; the env files (config.<env>.toml)
 # load for the envs listed in miserc.local.toml. See README.md.
-min_version = "2026.10.13"
+# Older versions ignore [bootstrap.settings.macos] without an error.
+min_version = "2026.11.8"
 
 [settings]
 # Let cargo-binstall use cargo-quickinstall like plain cargo-binstall does, so
