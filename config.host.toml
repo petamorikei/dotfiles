@@ -26,3 +26,14 @@ fingerprint = "9DC8 5822 9FC7 DD38 854A E2D8 8D81 803C 0EBF CD88"
 [bootstrap.services.docker]
 state = "running"
 enabled = true
+
+# An SSH agent for shells without one, such as SSH logins: only the desktop
+# session gets GNOME's. templates/zshrc.tera picks between them. Not the
+# distros' own units: Manjaro and Ubuntu use different sockets, and Ubuntu's sets
+# SSH_AUTH_SOCK for the desktop session too. ssh-agent does not start while a
+# socket left by a crash exists.
+[bootstrap.linux.systemd.units.ssh-agent]
+description = "SSH agent for shells outside the desktop session"
+exec_start_pre = ["/usr/bin/rm -f %t/dotfiles-ssh-agent.sock"]
+exec_start = "/usr/bin/ssh-agent -D -a %t/dotfiles-ssh-agent.sock"
+restart = "on-failure"

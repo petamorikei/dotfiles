@@ -73,6 +73,19 @@ case $os_id in
   ubuntu) export POWERLEVEL9K_OS_ICON_FOREGROUND="#e95420" ;;
   manjaro) export POWERLEVEL9K_OS_ICON_FOREGROUND="#35bfa4" ;;
 esac
+
+# SSH logins get no SSH agent, so ssh would ask for the key's passphrase every
+# time. While GNOME is logged in, use its agent, which reads passphrases saved in
+# the login keyring. It asks for a passphrase that is not saved on the desktop's
+# screen, not here: save each key's once from a terminal in GNOME. Otherwise use
+# the agent from config.host.toml, which keeps keys only in memory.
+if [[ -z "${SSH_AUTH_SOCK:-}" && -n "${XDG_RUNTIME_DIR:-}" ]]; then
+  if [[ -S "$XDG_RUNTIME_DIR/gcr/ssh" ]] && systemctl --user is-active --quiet gnome-session.target; then
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"
+  elif [[ -S "$XDG_RUNTIME_DIR/dotfiles-ssh-agent.sock" ]]; then
+    export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/dotfiles-ssh-agent.sock"
+  fi
+fi
 {%- endif %}
 
 export EDITOR=hx
